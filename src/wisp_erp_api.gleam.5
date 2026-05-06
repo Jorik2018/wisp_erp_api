@@ -1,0 +1,17 @@
+import db/mysql_client
+import gleam/dynamic.{type Dynamic}
+
+@external(erlang, "io", "format")
+fn erl_print(format: String, args: List(Dynamic)) -> Nil
+
+pub fn main() {
+
+  let conn_result = mysql_client.connect("127.0.0.1", "root", "ADMIN", "erp")
+
+  let result = mysql_client.query(conn_result, "SELECT * from drt_personanatural")
+
+  erl_print("~p~n", [result])
+
+  Nil
+
+}
